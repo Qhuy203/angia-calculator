@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <title>FIA ABBANK MINI CALCULATOR</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <div class="brand-mark" aria-hidden="true">AG</div>
+        <div>
+          <p class="eyebrow">CÔNG CỤ TÍNH NHANH</p>
+          <h1>Tích lũy An Gia</h1>
+        </div>
+        <button class="reset-button" id="reset-button" type="button" title="Khôi phục số liệu mẫu">Đặt lại</button>
+      </header>
+
+      <p class="intro">Điều chỉnh kế hoạch góp để xem số tiền dự kiến khi đáo hạn.</p>
+
+
+      <div class="calculator-layout">
+        <section class="card input-card" aria-labelledby="input-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A · KẾ HOẠCH TÍCH LŨY</p>
+              <h2 id="input-heading">Kế hoạch tích lũy</h2>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <label class="field customer-field">
+              <span>Số tiền mục tiêu</span>
+              <div class="input-with-unit"><input id="target" type="number" min="0" step="1" inputmode="decimal" value="0" /><b>triệu</b></div>
+            </label>
+
+            <label class="field customer-field">
+              <span>Số năm tích lũy</span>
+              <div class="input-with-unit"><input id="term-years" type="number" min="1" max="10" step="1" inputmode="numeric" value="0" /><b>năm</b></div>
+            </label>
+
+            <label class="field customer-field">
+              <span>Số tiền tham gia lần đầu</span>
+              <div class="input-with-unit"><input id="initial-contribution" type="number" min="5" step="1" inputmode="decimal" value="0" /><b>triệu</b></div>
+            </label>
+
+            <div class="field customer-field allocation-field">
+              <span>Tỷ lệ phân bổ <small>Tiết kiệm · Đầu tư</small></span>
+              <div class="allocation-inputs">
+                <label class="percent-input"><input id="savings-share" type="number" min="0" max="100" step="1" inputmode="numeric" value="50" aria-label="Tỷ lệ tiết kiệm" /><b>%</b><em>Tiết kiệm</em></label>
+                <span class="allocation-divider">/</span>
+                <label class="percent-input"><input id="investment-share" type="number" min="0" max="100" step="1" inputmode="numeric" value="50" aria-label="Tỷ lệ đầu tư" /><b>%</b><em>Đầu tư</em></label>
+              </div>
+            </div>
+
+            <label class="field customer-field field-wide">
+              <span>Gói đầu tư khách hàng chọn</span>
+              <select id="investment-plan">
+                <option value="thinh-vuong">Thịnh Vượng</option>
+                <option value="custom">Gói khác</option>
+              </select>
+            </label>
+
+            <label class="field customer-field">
+              <span>Số tiền góp thêm mỗi tháng <small>Ước tính</small></span>
+              <div class="input-with-unit"><input id="monthly-contribution" type="number" min="1" step="1" inputmode="decimal" value="2" /><b>triệu</b></div>
+            </label>
+
+            <label class="field customer-field">
+              <span>Số tháng góp thêm</span>
+              <div class="input-with-unit"><input id="contribution-months" type="number" min="0" step="1" inputmode="numeric" value="10" /><b>tháng</b></div>
+            </label>
+          </div>
+
+          <p class="field-note">Số tiền nhập theo triệu đồng. Khoản góp định kỳ được giả định nộp vào cuối mỗi tháng.</p>
+
+          <details class="rate-settings">
+            <summary>Thông số lãi suất áp dụng</summary>
+            <label class="field">
+              <span>Ngày hiệu lực của biểu lãi</span>
+              <input id="rate-date" type="text" value="16/12/2026" />
+            </label>
+            <div class="rate-grid">
+              <label class="field"><span>Tiết kiệm · 1 tháng</span><div class="input-with-unit"><input id="rate-1m" type="number" min="0" step="0.01" value="4.75" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 6 tháng</span><div class="input-with-unit"><input id="rate-6m" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 1 năm</span><div class="input-with-unit"><input id="rate-1y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 2 năm</span><div class="input-with-unit"><input id="rate-2y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 3 năm</span><div class="input-with-unit"><input id="rate-3y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 4 năm</span><div class="input-with-unit"><input id="rate-4y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 5 năm</span><div class="input-with-unit"><input id="rate-5y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 6 năm</span><div class="input-with-unit"><input id="rate-6y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 7 năm</span><div class="input-with-unit"><input id="rate-7y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 8 năm</span><div class="input-with-unit"><input id="rate-8y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 9 năm</span><div class="input-with-unit"><input id="rate-9y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field"><span>Tiết kiệm · 10 năm</span><div class="input-with-unit"><input id="rate-10y" type="number" min="0" step="0.01" value="6.5" /><b>%/năm</b></div></label>
+              <label class="field field-wide"><span>Lợi suất gói đầu tư</span><div class="input-with-unit"><input id="investment-rate" type="number" min="0" step="0.01" value="9" /><b>%/năm</b></div></label>
+            </div>
+          </details>
+        </section>
+
+        <section class="card result-card" aria-labelledby="result-heading" aria-live="polite">
+          <div class="section-heading result-heading">
+            <div>
+              <p class="eyebrow">B · PHƯƠNG ÁN ĐÓNG TIỀN</p>
+              <h2 id="result-heading">Kết quả đáo hạn</h2>
+            </div>
+            <span class="result-badge">Ước tính</span>
+          </div>
+
+          <div class="maturity-total">
+            <span>Tổng cộng khi đáo hạn</span>
+            <strong id="maturity-total">85.469.167 ₫</strong>
+            <small id="maturity-subtitle">Sau 1 năm · góp thêm 10 tháng</small>
+          </div>
+
+          <div class="interest-received">
+            <div>
+              <span>Tỷ suất lãi trên khoản góp ban đầu</span>
+              <small id="interest-amount-after-settlement">Tổng lãi 5.469.167 ₫</small>
+            </div>
+            <strong id="interest-after-settlement">9,12%</strong>
+          </div>
+
+          <div class="allocation-summary">
+            <div><span>Tiết kiệm</span><strong id="savings-share-out">50%</strong></div>
+            <div><span>Đầu tư</span><strong id="investment-share-out">50%</strong></div>
+          </div>
+
+          <div class="breakdown">
+            <div class="breakdown-header"><span>Chi tiết khoản tích lũy</span><span>Giá trị</span></div>
+            <div class="breakdown-row"><span>Gốc tiết kiệm đáo hạn</span><strong id="savings-principal">40.000.000 ₫</strong></div>
+            <div class="breakdown-row"><span>Lãi tiết kiệm đáo hạn</span><strong id="savings-interest">2.281.667 ₫</strong></div>
+            <div class="breakdown-row"><span>Gốc đầu tư đáo hạn</span><strong id="investment-principal">40.000.000 ₫</strong></div>
+            <div class="breakdown-row"><span>Lãi đầu tư đáo hạn</span><strong id="investment-interest">3.187.500 ₫</strong></div>
+            <div class="breakdown-row subtotal"><span>Tổng gốc</span><strong id="total-principal">80.000.000 ₫</strong></div>
+          </div>
+
+          <div class="target-status" id="target-status">
+            <span>Mục tiêu gốc</span>
+            <strong id="target-comparison">Đạt mục tiêu 80.000.000 ₫</strong>
+          </div>
+
+          <p class="result-note">Kết quả phụ thuộc vào ngày góp tiền và biểu lãi suất áp dụng tại thời điểm tham gia.</p>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </section>
+      </div>
+
+      <footer class="page-footer">Công cụ ước tính theo thông số đang chọn.</footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
